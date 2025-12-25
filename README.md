@@ -4,3 +4,4 @@
 
 - Real-time monitoring
 - Dynamic dashboards
+- User management

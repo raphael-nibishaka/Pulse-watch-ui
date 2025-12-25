@@ -12,3 +12,6 @@
 - Tailwind CSS
 
 ## Getting Started
+
+## License
+MIT

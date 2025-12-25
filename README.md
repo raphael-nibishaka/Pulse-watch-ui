@@ -5,3 +5,8 @@
 - Real-time monitoring
 - Dynamic dashboards
 - User management
+
+## Tech Stack
+- React
+- TypeScript
+- Tailwind CSS

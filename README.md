@@ -10,3 +10,5 @@
 - React
 - TypeScript
 - Tailwind CSS
+
+## Getting Started

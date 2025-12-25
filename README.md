@@ -3,3 +3,4 @@
 ## Features
 
 - Real-time monitoring
+- Dynamic dashboards

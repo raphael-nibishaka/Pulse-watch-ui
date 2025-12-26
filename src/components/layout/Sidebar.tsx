@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
+import { QuickAddForm } from "@/components/monitors/QuickAddForm";
 
 const menuItems = [
   { group: "Main", items: [
@@ -39,8 +40,25 @@ export function Sidebar() {
   const { logout, user } = useAuth();
 
   return (
-    <aside className="fixed left-0 top-16 bottom-0 w-64 border-r bg-card/50 backdrop-blur-xl hidden md:flex flex-col z-40 transition-all duration-300">
+    <aside className="fixed left-0 top-0 bottom-0 w-64 border-r bg-card/50 backdrop-blur-xl hidden md:flex flex-col z-40 transition-all duration-300">
+      <div className="p-6 border-b">
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl overflow-hidden p-1.5 shadow-lg shadow-primary/20 bg-primary/10 group-hover:scale-110 transition-transform">
+            <img src="/logo.png" alt="PulseWatch Logo" className="h-full w-full object-contain" />
+          </div>
+          <span className="text-xl font-black italic tracking-tighter uppercase">PulseWatch</span>
+        </Link>
+      </div>
+
       <div className="flex-1 overflow-y-auto py-6 px-4 space-y-8">
+        {/* Quick Add Integration */}
+        <div className="px-2">
+           <h4 className="px-2 mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
+             Quick Deployment
+           </h4>
+           <QuickAddForm variant="compact" />
+        </div>
+
         {menuItems.map((group, idx) => (
           <div key={idx} className="space-y-2">
             <h4 className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">

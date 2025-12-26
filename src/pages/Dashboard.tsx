@@ -1,3 +1,4 @@
+// Enterprise Dashboard - Global Intelligence Hub
 
 import { useMemo } from "react";
 import { Server, CheckCircle, XCircle, Zap, RefreshCw, Activity, ArrowUpRight, TrendingUp } from "lucide-react";

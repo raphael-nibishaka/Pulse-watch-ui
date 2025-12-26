@@ -1,39 +1,19 @@
 
-import { useMemo, useState } from "react";
-import { Server, CheckCircle, XCircle, Zap, RefreshCw, Activity, ArrowUpRight, TrendingUp, Download, Plus, Globe } from "lucide-react";
+import { useMemo } from "react";
+import { Server, CheckCircle, XCircle, Zap, RefreshCw, Activity, ArrowUpRight, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { StatusGrid } from "@/components/dashboard/StatusGrid";
 import { Loader } from "@/components/common/Loader";
 import { ErrorState } from "@/components/common/ErrorState";
 import { EmptyState } from "@/components/common/EmptyState";
-import { useMonitors, useCreateMonitor } from "@/hooks/useMonitors";
+import { useMonitors } from "@/hooks/useMonitors";
 import type { DashboardStats } from "@/types";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
 
 export default function Dashboard() {
   const { data: monitors, isLoading, error, refetch, isFetching } = useMonitors();
-  const createMonitor = useCreateMonitor();
-  const [quickUrl, setQuickUrl] = useState("");
-
-  const handleQuickAdd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!quickUrl) return;
-
-    try {
-      await createMonitor.mutateAsync({
-        name: new URL(quickUrl).hostname || "New Service",
-        url: quickUrl
-      });
-      setQuickUrl("");
-      toast.success("Monitor initialized successfully!");
-    } catch (err) {
-      toast.error("Invalid URL format. Please include http:// or https://");
-    }
-  };
 
   const stats: DashboardStats = useMemo(() => {
     if (!monitors || monitors.length === 0) {
@@ -78,7 +58,6 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-8 animate-fade-in pb-12">
-      {/* Dynamic Header & Quick Add */}
       <div className="flex flex-col xl:flex-row gap-8 items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-2 text-primary mb-2">
@@ -87,37 +66,32 @@ export default function Dashboard() {
             </div>
             <span className="text-xs font-black uppercase tracking-[0.2em]">Global Intelligence Node</span>
           </div>
-          <h1 className="text-5xl font-black tracking-tight italic uppercase leading-none">Command Center</h1>
-          <p className="text-muted-foreground mt-3 text-lg font-medium italic">
+          <h1 className="text-4xl font-black tracking-tight italic uppercase leading-none">Command Center</h1>
+          <p className="text-muted-foreground mt-2 text-sm font-medium italic">
             Monitoring <span className="text-foreground font-bold">{stats.totalServices}</span> critical endpoints. System health: <span className="text-emerald-500 font-black">STABLE</span>
           </p>
         </div>
 
-        {/* Quick URL Injection Form */}
-        <Card className="w-full xl:w-[450px] border-none shadow-2xl bg-primary text-primary-foreground overflow-hidden relative group">
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
-          <CardContent className="p-6 relative z-10">
-            <div className="flex items-center gap-2 mb-4">
-               <Plus className="h-5 w-5 font-black" />
-               <span className="text-sm font-black uppercase tracking-widest italic">Rapid Deployment</span>
-            </div>
-            <form onSubmit={handleQuickAdd} className="flex gap-2">
-               <div className="relative flex-1">
-                  <Globe className="absolute left-3 top-3 h-4 w-4 text-white/50" />
-                  <Input
-                    placeholder="https://your-api.com/health"
-                    className="bg-white/10 border-white/20 placeholder:text-white/40 h-10 pl-9 rounded-xl focus-visible:ring-offset-0 focus-visible:ring-white/30 text-white font-medium"
-                    value={quickUrl}
-                    onChange={(e) => setQuickUrl(e.target.value)}
-                  />
-               </div>
-               <Button type="submit" variant="secondary" className="font-black italic uppercase rounded-xl h-10 px-4">
-                  Deploy
-               </Button>
-            </form>
-            <p className="text-[10px] mt-3 opacity-60 font-medium italic">Enter any endpoint to start real-time surveillance immediately.</p>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-2 gap-3 w-full xl:w-auto">
+             <div className="bg-card/40 backdrop-blur-md p-3 rounded-xl border border-border/10 flex items-center gap-3">
+                <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                   <Activity className="h-4 w-4 text-emerald-500" />
+                </div>
+                <div>
+                   <div className="text-[10px] font-black uppercase opacity-40">System Load</div>
+                   <div className="text-xs font-bold font-mono">12.4%</div>
+                </div>
+             </div>
+             <div className="bg-card/40 backdrop-blur-md p-3 rounded-xl border border-border/10 flex items-center gap-3">
+                <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                   <Zap className="h-4 w-4 text-blue-500" />
+                </div>
+                <div>
+                   <div className="text-[10px] font-black uppercase opacity-40">Edge Latency</div>
+                   <div className="text-xs font-bold font-mono">14ms</div>
+                </div>
+             </div>
+        </div>
       </div>
 
       {/* Top Level Metrics */}
@@ -151,7 +125,6 @@ export default function Dashboard() {
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
-        {/* Latency History Chart (Visual Mockup) */}
         <Card className="lg:col-span-2 border-none shadow-xl bg-card/50 backdrop-blur-sm overflow-hidden group">
             <CardHeader className="border-b bg-muted/20">
                 <div className="flex items-center justify-between">
@@ -174,9 +147,6 @@ export default function Dashboard() {
                             className="flex-1 bg-primary/20 rounded-t-sm relative group/bar hover:bg-primary transition-all cursor-crosshair"
                             style={{ height: `${h * 1.5}%` }}
                         >
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-foreground text-background text-[10px] font-bold rounded opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap z-20">
-                                {h * 5}ms @ {i}:00
-                            </div>
                         </div>
                     ))}
                 </div>
@@ -190,7 +160,6 @@ export default function Dashboard() {
             </CardContent>
         </Card>
 
-        {/* Global Uptime Status */}
         <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm overflow-hidden">
             <CardHeader className="border-b bg-muted/20">
                 <CardTitle className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
@@ -220,34 +189,57 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Services Grid */}
-      <div className="relative pt-4">
-        <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-                <div className="h-3 w-3 rounded-full bg-primary" />
-                <h2 className="text-2xl font-black italic uppercase tracking-tighter">Endpoint Inventory</h2>
-            </div>
-            <div className="flex gap-2">
-               <Button
+      <div className="grid lg:grid-cols-4 gap-8">
+         <div className="lg:col-span-1 space-y-6">
+            <Card className="border-none bg-primary/5 p-6 rounded-3xl">
+               <h3 className="text-sm font-black uppercase tracking-widest italic mb-4">Network Status</h3>
+               <div className="space-y-4">
+                  <div className="flex justify-between items-center text-xs">
+                     <span className="opacity-60 font-medium">DNS Resolution</span>
+                     <span className="text-emerald-500 font-black italic">OPTIMAL</span>
+                  </div>
+                  <div className="flex justify-between items-center text-xs">
+                     <span className="opacity-60 font-medium">SSL Handshake</span>
+                     <span className="text-emerald-500 font-black italic">SECURE</span>
+                  </div>
+                  <div className="flex justify-between items-center text-xs">
+                     <span className="opacity-60 font-medium">Payload Latency</span>
+                     <span className="text-emerald-500 font-black italic">MINIMAL</span>
+                  </div>
+               </div>
+               <div className="mt-8 pt-8 border-t border-primary/10 text-center">
+                  <div className="text-[10px] font-black italic opacity-40 mb-2 uppercase">Traffic Flow</div>
+                  <Activity className="h-8 w-8 text-emerald-500/40 mx-auto animate-pulse" />
+               </div>
+            </Card>
+         </div>
+
+         <div className="lg:col-span-3">
+            <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
+                    <div className="h-3 w-3 rounded-full bg-primary" />
+                    <h2 className="text-2xl font-black italic uppercase tracking-tighter">Endpoint Inventory</h2>
+                </div>
+                <Button
                   variant="outline"
                   onClick={() => refetch()}
                   disabled={isFetching}
                   className="gap-2 h-9 rounded-xl border-primary/20 font-bold text-xs uppercase"
                 >
                   <RefreshCw className={cn("h-3 w-3", isFetching && "animate-spin")} />
-                  Refresh Feed
+                  Refresh
                 </Button>
             </div>
-        </div>
 
-        {monitors && monitors.length > 0 ? (
-          <StatusGrid monitors={monitors} />
-        ) : (
-          <EmptyState
-            title="Secure Infrastructure Empty"
-            description="Initiate your first monitor to begin 24/7 global surveillance."
-          />
-        )}
+            {monitors && monitors.length > 0 ? (
+              <StatusGrid monitors={monitors} />
+            ) : (
+              <EmptyState
+                title="Infrastructure Offline"
+                description="Add your first monitor in the sidebar to begin surveillance."
+              />
+            )}
+         </div>
       </div>
     </div>
   );

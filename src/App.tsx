@@ -30,11 +30,15 @@ const AppContent = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      {(!isAuthenticated) ? <Navbar /> : (
+        <div className="md:hidden">
+          <Navbar />
+        </div>
+      )}
       {isAuthenticated && <Sidebar />}
       <main className={cn(
-        "transition-all duration-300",
-        isAuthenticated ? "md:pl-64 container py-8" : ""
+        "transition-all duration-300 min-h-screen",
+        isAuthenticated ? "md:pl-64 container py-8 md:py-12" : ""
       )}>
         <Routes>
           {/* Public Routes */}

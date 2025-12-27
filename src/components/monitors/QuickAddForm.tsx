@@ -13,6 +13,13 @@ interface QuickAddFormProps {
   className?: string;
 }
 
+/**
+ * QuickAddForm Component
+ *
+ * A specialized form for rapid monitor instantiation.
+ * Supports both compact (sidebar) and full (dashboard) display modes.
+ * Includes built-in URL validation and real-time deployment status.
+ */
 export function QuickAddForm({ variant = "full", className }: QuickAddFormProps) {
   const [quickUrl, setQuickUrl] = useState("");
   const createMonitor = useCreateMonitor();

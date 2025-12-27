@@ -76,7 +76,7 @@ export default function Dashboard() {
             </div>
             <span className="text-xs font-black uppercase tracking-[0.2em]">Global Intelligence Node</span>
           </div>
-          <h1 className="text-4xl font-black tracking-tight italic uppercase leading-none">Command Center</h1>
+          <h1 className="text-5xl font-black tracking-tight italic uppercase leading-none">Command Center</h1>
           <p className="text-muted-foreground mt-2 text-sm font-medium italic">
             Monitoring <span className="text-foreground font-bold">{stats.totalServices}</span> critical endpoints. System health: <span className="text-emerald-500 font-black">STABLE</span>
           </p>

@@ -35,6 +35,14 @@ const menuItems = [
   ]}
 ];
 
+/**
+ * Sidebar Component
+ *
+ * The primary navigation and control hub for the application.
+ * Contains global branding, rapid deployment tools, and navigation menu groups.
+ *
+ * @returns {JSX.Element} The vertical navigation sidebar
+ */
 export function Sidebar() {
   const location = useLocation();
   const { logout, user } = useAuth();

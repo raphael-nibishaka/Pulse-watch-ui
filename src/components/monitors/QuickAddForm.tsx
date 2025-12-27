@@ -58,7 +58,7 @@ export function QuickAddForm({ variant = "full", className }: QuickAddFormProps)
         <Button
           type="submit"
           disabled={createMonitor.isPending}
-          className="w-full font-black italic uppercase rounded-xl h-10 text-[10px] tracking-widest shadow-lg hover:scale-[1.02] transition-all"
+          className="w-full font-black italic uppercase rounded-xl h-10 text-[10px] tracking-widest shadow-lg hover:scale-[1.02] transition-all duration-300"
         >
           {createMonitor.isPending ? "Deploying..." : "Deploy Monitor"}
         </Button>

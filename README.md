@@ -86,6 +86,13 @@ src/
 4. **Latency Tracking**: Response times are recorded and visualized in the latency distribution chart.
 5. **Status Alerts**: Immediate visual feedback is provided if any service dips below operational thresholds.
 
+## 🧪 Quality Assurance
+
+The application has been through a rigorous testing phase, verifying the following:
+- **UI Integrity**: Immersive Command Center layout confirmed on desktop and mobile.
+- **Global Deployment**: Monitoring tool validation and real-time feedback loops.
+- **Route Protection**: Verified secure access points and authorization guards.
+
 ## 🔒 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

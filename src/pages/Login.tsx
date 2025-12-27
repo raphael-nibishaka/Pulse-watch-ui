@@ -9,6 +9,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Activity, Mail, Lock, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
+/**
+ * Login Component
+ *
+ * Entry point for authenticated sessions.
+ * Features a mission-control themed interface with secure credential processing.
+ */
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -80,7 +86,7 @@ export default function Login() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                  <Link to="/forgot-password" size="sm" className="text-sm text-primary hover:underline">Forgot?</Link>
+                  <Link to="/forgot-password" className="text-sm text-primary hover:underline">Forgot?</Link>
                 </div>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />

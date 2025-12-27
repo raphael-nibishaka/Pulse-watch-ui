@@ -13,6 +13,15 @@ import type { DashboardStats } from "@/types";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+/**
+ * Dashboard Component
+ *
+ * Provides a high-level overview of system health and monitor status.
+ * Focuses on 'Command Center' aesthetics with real-time metrics and
+ * regional health indicators.
+ *
+ * @returns {JSX.Element} The rendered dashboard command center
+ */
 export default function Dashboard() {
   const { data: monitors, isLoading, error, refetch, isFetching } = useMonitors();
 

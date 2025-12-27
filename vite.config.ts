@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
+      // Primary source alias for cleaner imports across the project
       "@": path.resolve(__dirname, "./src"),
     },
   },

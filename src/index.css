@@ -2,7 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* PulseWatch Design System - Emerald Green Accent */
+/*
+ * PulseWatch Global Design System
+ *
+ * Core tokens, utility classes, and custom animations.
+ * Primary Accent: Emerald Green (#22C55E)
+ */
 
 @layer base {
   :root {

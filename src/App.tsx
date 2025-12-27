@@ -25,6 +25,12 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+/**
+ * AppContent Component
+ *
+ * Manages the main application layout shell, including conditional
+ * rendering of navigation components based on the user's auth state.
+ */
 const AppContent = () => {
   const { isAuthenticated } = useAuth();
 
